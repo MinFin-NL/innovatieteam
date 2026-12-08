@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 import {
   AGILE_PRINCIPES,
+  ALUMNI,
   EXPERIMENT_STAPPEN,
   FASES,
   KANBAN_BOARD,
@@ -330,6 +331,22 @@ onUnmounted(() => {
         <nldd-collection layout="grid" item-min-width="240px" :max-items="TEAM.length">
           <TeamMember v-for="member in TEAM" :key="member.id" :member="member" />
         </nldd-collection>
+
+        <template v-if="ALUMNI.length">
+          <nldd-spacer size="32"></nldd-spacer>
+
+          <nldd-title
+            size="3"
+            heading-level="2"
+            text="Alumni"
+            supporting-text="Oud-teamleden die hebben bijgedragen aan het innovatieteam."
+          ></nldd-title>
+          <nldd-spacer size="16"></nldd-spacer>
+
+          <nldd-collection layout="grid" item-min-width="240px" :max-items="ALUMNI.length">
+            <TeamMember v-for="member in ALUMNI" :key="member.id" :member="member" />
+          </nldd-collection>
+        </template>
       </nldd-simple-section>
 
       <nldd-page-footer slot="footer">

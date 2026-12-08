@@ -128,36 +128,46 @@ export const TEAM = [
     name: 'Laurens Weijs',
     role: 'AI Engineer',
     photo: 'people/laurens_weijs.jpg',
+    linkedin: 'https://www.linkedin.com/in/laurensweijs/',
   },
   {
     id: 'mathijs',
     name: 'Mathijs Scholten',
     role: 'Innovatiemanager AI',
     photo: 'people/mathijs_scholten.jpg',
+    linkedin: 'https://www.linkedin.com/in/matthijs-scholten/',
   },
   {
     id: 'thomas',
     name: 'Thomas van der Meer',
     role: 'Innovatiemanager Quantum',
     photo: 'people/thomas_van_der_meer.png',
-  },
-  {
-    id: 'britt',
-    name: 'Britt Hegge',
-    role: 'Innovatiemanager Post Quantum Cryptografie',
-    photo: 'people/britt_hegge.jpg',
+    linkedin: 'https://www.linkedin.com/in/thomasvandermeer93/',
   },
   {
     id: 'jop',
     name: 'Jop Slaats',
     role: 'Innovatiemanager',
     photo: 'people/jop_slaats.jpg',
+    linkedin: 'https://www.linkedin.com/in/jop-slaats/',
   },
   {
     id: 'yasmine',
     name: 'Yasmine Uaali',
     role: 'UI/UX Designer',
     photo: 'people/yasmine_uaali.jpg',
+    linkedin: 'https://www.linkedin.com/in/yasmine-uaali/',
+  },
+];
+
+// Oud-teamleden. Ze staan onder "Alumni" op de tab "Wie zijn wij".
+export const ALUMNI = [
+  {
+    id: 'britt',
+    name: 'Britt Hegge',
+    role: 'Innovatiemanager Post Quantum Cryptografie',
+    photo: 'people/britt_hegge.jpg',
+    linkedin: 'https://www.linkedin.com/in/britt-hegge1/',
   },
 ];
 
