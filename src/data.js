@@ -42,6 +42,13 @@ export const PRODUCTS = [
     icon: 'icons/innovatieplatform_logo.svg',
   },
   {
+    id: 'annotatiegenerator',
+    name: 'Annotatiegenerator',
+    description: 'Helpt je een vergadering voor te bereiden: zet bij elk agendapunt een annotatie op basis van de bijbehorende stukken, met verwijzingen naar de bronbestanden.',
+    url: cleanUrl(import.meta.env.VITE_URL_ANNOTATIEGENERATOR),
+    icon: 'icons/annotatiegenerator_logo.svg',
+  },
+  {
     id: 'beleidsassistent',
     name: 'Beleids Evaluaties Agent',
     description: 'Helpt beleidsmakers met analyses en adviezen.',
@@ -68,6 +75,13 @@ export const PRODUCTS = [
     description: 'Auditeerbare procesautomatisering: een petrinet bewaakt de processtappen, logische normen bewaken wat is toegestaan.',
     url: cleanUrl(import.meta.env.VITE_URL_NORMNET),
     icon: 'icons/normnet_logo.svg',
+  },
+  {
+    id: 'notabene',
+    name: 'NotaBene',
+    description: 'Maakt notulen van een vergadering: neemt op, schrijft uit, herkent wie er spreekt en vat samen.',
+    url: cleanUrl(import.meta.env.VITE_URL_NOTABENE),
+    icon: 'icons/notabene_logo.svg',
   },
   {
     id: 'regiekamer',
