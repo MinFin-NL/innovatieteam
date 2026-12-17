@@ -44,7 +44,7 @@ export const PRODUCTS = [
   {
     id: 'annotatiegenerator',
     name: 'Annotatiegenerator',
-    description: 'Helpt je een vergadering voor te bereiden: zet bij elk agendapunt een annotatie op basis van de bijbehorende stukken, met verwijzingen naar de bronbestanden.',
+    description: 'Helpt je een vergadering voor te bereiden: maakt per agendapunt een annotatie op basis van de bijbehorende stukken (wat speelt er, welk besluit wordt gevraagd, wat is het advies) met verwijzingen naar de bronnen. Daarna controleer en bewerk je het resultaat met een AI-assistent.',
     url: cleanUrl(import.meta.env.VITE_URL_ANNOTATIEGENERATOR),
     icon: 'icons/annotatiegenerator_logo.svg',
   },
