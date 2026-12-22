@@ -83,39 +83,35 @@ export const PRODUCTS = [
     url: cleanUrl(import.meta.env.VITE_URL_NOTABENE),
     icon: 'icons/notabene_logo.svg',
   },
+];
+
+// Tools we have stopped. They get no URL and are not pinged; the dashboard shows
+// them under "Kerkhof" on the products tab.
+export const RETIRED_PRODUCTS = [
   {
     id: 'regiekamer',
     name: 'Regiekamer',
     description: 'Demo van een AI-organisatie: stel een organogram van AI-collega’s samen, geef ze taken en kijk hoe ze werken, delegeren en hun budget besteden.',
-    url: cleanUrl(import.meta.env.VITE_URL_REGIEKAMER),
     icon: 'icons/regiekamer_logo.svg',
   },
   {
     id: 'teamgriffie',
     name: 'Teamgriffie',
     description: 'Zet de documenten van een team om in een besluitenregister: welke besluiten gelden, wat is vervangen en waar staat het.',
-    url: cleanUrl(import.meta.env.VITE_URL_TEAMGRIFFIE),
     icon: 'icons/teamgriffie_logo.svg',
   },
   {
     id: 'tekstontleder',
     name: 'Tekstontleder',
     description: 'Laat per stuk tekst zien waar het vandaan komt: door een mens geschreven, door AI gegenereerd of uit een ander document gekopieerd.',
-    url: cleanUrl(import.meta.env.VITE_URL_TEKSTONTLEDER),
     icon: 'icons/tekstontleder_logo.svg',
   },
   {
     id: 'transcriptie',
     name: 'Transcriptie',
     description: 'Zet een opname of audiobestand van maximaal 2 uur om in tekst die je kunt aanpassen en downloaden.',
-    url: cleanUrl(import.meta.env.VITE_URL_TRANSCRIPTIE),
     icon: 'icons/transcriptie_logo.svg',
   },
-];
-
-// Tools we have stopped. They get no URL and are not pinged; the dashboard shows
-// them under "Kerkhof" on the products tab.
-export const RETIRED_PRODUCTS = [
   {
     id: 'finchat',
     name: 'FinChat - Productie',
