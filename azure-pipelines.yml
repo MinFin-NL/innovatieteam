@@ -95,7 +95,8 @@ stages:
                   az containerapp update \
                     --name "$APP" \
                     --resource-group "$RESOURCE_GROUP" \
-                    --image "$ACR_LOGIN_SERVER/$IMAGE:$IMAGE_TAG"
+                    --image "$ACR_LOGIN_SERVER/$IMAGE:$IMAGE_TAG" \
+                    --min-replicas 0 --max-replicas 1
                   # nginx listens on 8080 since it runs unprivileged.
                   az containerapp ingress update \
                     --name "$APP" \
@@ -113,7 +114,7 @@ stages:
                     --ingress external \
                     --target-port 8080 \
                     --cpu 0.25 --memory 0.5Gi \
-                    --min-replicas 1 --max-replicas 3
+                    --min-replicas 0 --max-replicas 1
                 fi
 
           - task: AzureCLI@2
