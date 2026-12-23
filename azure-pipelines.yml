@@ -105,6 +105,7 @@ stages:
                     --name "$APP" \
                     --resource-group "$RESOURCE_GROUP" \
                     --image "$ACR_LOGIN_SERVER/$IMAGE:$IMAGE_TAG" \
+                    --cpu 0.25 --memory 0.5Gi \
                     --min-replicas 0 --max-replicas 1
                   # nginx listens on 8080 since it runs unprivileged.
                   az containerapp ingress update \
