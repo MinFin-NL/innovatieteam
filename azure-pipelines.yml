@@ -3,6 +3,15 @@ trigger:
     include:
       - main
 
+resources:
+  repositories:
+    # Shared pipeline templates (cleanup-old-versions). Pinned to a tag: bump it on purpose.
+    - repository: templates
+      type: github
+      name: minfin-nl/azure_pipeline_templates
+      ref: refs/tags/v1.1
+      endpoint: service connection github minfin-nl
+
 pool:
   name: alz-p-mgmt-we-ccoe-pool
 
@@ -155,3 +164,17 @@ stages:
                   --rule-name "Allowed range 4" \
                   --ip-address "$ALLOWED_IP_4" \
                   --action Allow
+
+          # Keep only the last 3 images and revisions. Shared template: minfin-nl/azure_pipeline_templates.
+          - template: steps/cleanup-old-versions.yml@templates
+            parameters:
+              azureSubscription: $(AZURE_SERVICE_CONNECTION)
+              resourceGroup: $(RESOURCE_GROUP)
+              keepVersions: 3
+              # Tags are <git sha>-<build id>; older images have only the sha. `latest` doesn't match.
+              tagPattern: '^[0-9a-f]{40}(-[0-9]+)?$'
+              imageTag: $(Build.SourceVersion)-$(Build.BuildId)
+              apps:
+                - $(APP)
+              repos:
+                - $(IMAGE)
