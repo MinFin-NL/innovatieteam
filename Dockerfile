@@ -21,6 +21,13 @@ RUN npm run build
 
 # Serve stage: nginx serves the built static bundle as a non-root user.
 FROM nginxinc/nginx-unprivileged:alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
+# Security: upgrade the alpine packages to the current errata at build time
+# (Defender for Cloud findings on the pinned base: nginx 1.31.9, busybox
+# 1.37.0-r35, zlib 1.4, curl 8.23.0, openssl 3.5.10). The digest pin stays;
+# apk pulls the newer packages from the alpine repo. If this RUN fails on
+# permissions, the base user is non-root: add USER root before it and restore
+# the original user after.
+RUN apk upgrade --no-cache
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
