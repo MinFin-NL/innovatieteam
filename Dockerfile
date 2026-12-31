@@ -24,12 +24,16 @@ FROM nginxinc/nginx-unprivileged:alpine@sha256:b5047b9b76845eac124358373c6852377
 # Security: upgrade the alpine packages to the current errata at build time
 # (Defender for Cloud findings on the pinned base: nginx 1.31.9, busybox
 # 1.37.0-r35, zlib 1.4, curl 8.23.0, openssl 3.5.10). The digest pin stays;
-# apk pulls the newer packages from the alpine repo. If this RUN fails on
-# permissions, the base user is non-root: add USER root before it and restore
-# the original user after.
+# apk pulls the newer packages from the alpine repo. The base image runs as
+# the non-root `nginx` user (uid 101), so elevate for the upgrade and the
+# COPYs (root-owned files stay world-readable) and restore the runtime user
+# afterwards. First build without the USER root wrapper failed with
+# "apk: Permission denied" — do not remove it.
+USER root
 RUN apk upgrade --no-cache
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
+USER nginx
 
 EXPOSE 8080
 
